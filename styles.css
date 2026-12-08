@@ -139,17 +139,15 @@ ul, ol { padding: 0; list-style: none; }
 
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: 0 0 auto;
   width: 34px;
   height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(217, 252, 89, 0.42);
-  background: rgba(217, 252, 89, 0.08);
-  color: var(--lime);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  object-fit: cover;
+  object-position: 50% 42%;
+  background: var(--card-2);
 }
 .brand-txt b { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
 .brand-txt i {
