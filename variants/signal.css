@@ -1,0 +1,51 @@
+/* ===== Direction 3: SIGNAL — warm authored palette, packet-flow motif, amber accent ===== */
+:root{
+  --bg:#120d16; --bg-2:#171020; --card:#1c1424; --card-2:#150f1c;
+  --line:rgba(255,178,107,.16); --line-2:rgba(255,178,107,.34);
+  --ink:#fdf3ea; --ink-2:#e0cdc0; --mut:#a89184;
+  --lime:#ffb26b; --red:#ff6b6b; --r:22px;
+  --sans:"Almarai","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --disp:"Fraunces","Almarai",Georgia,serif;
+  --mono:"IBM Plex Mono","Almarai",monospace;
+}
+body{background:
+  radial-gradient(900px 520px at 82% 8%,rgba(255,178,107,.10),transparent 68%),
+  radial-gradient(760px 460px at 12% 30%,rgba(196,120,255,.08),transparent 70%),
+  linear-gradient(180deg,#140e19,#0e0a12 75%);
+  color:var(--ink-2)}
+/* packet-flow: a dashed path with nodes running behind the name */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 22% 38%,rgba(255,178,107,.9) 0 3px,transparent 4px),
+    radial-gradient(circle at 46% 30%,rgba(255,178,107,.65) 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 68% 44%,rgba(255,178,107,.45) 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 86% 34%,rgba(255,178,107,.3) 0 2px,transparent 3px);
+  opacity:.75}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(102deg,transparent 21%,rgba(255,178,107,.45) 22%,rgba(255,178,107,.45) 24%,transparent 25%,transparent 45%,rgba(255,178,107,.3) 46%,rgba(255,178,107,.3) 49%,transparent 50%,transparent 67%,rgba(255,178,107,.2) 68%,rgba(255,178,107,.2) 70%,transparent 71%);
+  mask-image:radial-gradient(60% 46% at 50% 34%,#000 30%,transparent 78%);
+  animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:120px 0}}
+#net{opacity:.28;filter:sepia(.5) saturate(1.6) hue-rotate(-12deg)}
+.hdr-in{background:rgba(26,18,32,.92);border:1px solid var(--line-2);border-radius:20px}
+.hdr.is-stuck .hdr-in{background:#150f1c}
+.hero-name{font-family:var(--disp);font-weight:600;letter-spacing:-.015em;line-height:1.02}
+.hero-name em{font-style:normal;color:var(--lime)}
+.hero-sub{font-family:var(--sans);color:#f0b98a;letter-spacing:.01em}
+.orbit::before,.orbit::after{border-color:rgba(255,178,107,.3)!important}
+.orbit{filter:drop-shadow(0 0 26px rgba(255,178,107,.2))}
+.term{border:1px solid var(--line-2);border-radius:18px;background:rgba(20,13,26,.9);
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.term-body{color:#ffd9b8}
+.btn{border-radius:999px;font-family:var(--sans);font-weight:700;letter-spacing:.01em}
+.btn-lime{background:linear-gradient(135deg,#ffc78f,#ff9d4d);color:#2a1608;border:0;
+  box-shadow:0 12px 34px rgba(255,157,77,.28)}
+.btn-lime:hover{transform:translateY(-1px);box-shadow:0 16px 42px rgba(255,157,77,.4)}
+.btn-ghost{color:var(--ink);border-color:rgba(255,178,107,.4);background:rgba(255,178,107,.06)}
+.chip{border-radius:999px;border-color:var(--line-2)}
+.chip.is-on{background:rgba(255,178,107,.18);color:#fff2e6;border-color:rgba(255,178,107,.65)}
+.brand-mark{border-color:rgba(255,178,107,.55)}
+/* lift the packet path so it reads behind the name */
+.hero::before{opacity:1!important}
+.hero::after{opacity:.9}
