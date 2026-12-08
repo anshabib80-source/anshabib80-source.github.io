@@ -1255,3 +1255,12 @@ body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;
 /* keep the caret a hint, not a banner, and drop it on narrow screens */
 .hero-name::after{font-size:.72em;vertical-align:.04em}
 @media (max-width:620px){ .hero-name::after{display:none} }
+/* console legibility pass: greys from the old palette clash on the green ground */
+.hero-meta{color:#a4d8b8}
+.hero-meta li:not(:last-child)::after{background:#3f7a58}
+.viz-log em{color:#8fb59d}
+.viz-log b{color:#e6ffef}
+.viz-log i{color:#a9d9bb}
+.viz-pkts em,.viz-alert dt{color:#8fb59d}
+.viz-bar span{color:#bfe9cf}
+.hero-name::after{font-size:.5em}
