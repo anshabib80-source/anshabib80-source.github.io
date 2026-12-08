@@ -1238,7 +1238,6 @@ body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;
 .hdr.is-stuck .hdr-in{background:#050a06}
 .hdr .nav a{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
 .hero-name{font-family:var(--disp);letter-spacing:-.01em}
-.hero-name::after{content:"▌";color:var(--lime);margin-inline-start:.12em;animation:caret 1.1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 .hero-sub{font-family:var(--mono);letter-spacing:.02em}
 .orbit{filter:drop-shadow(0 0 18px rgba(94,255,148,.22))}
@@ -1253,8 +1252,6 @@ body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;
 .brand-mark{border-color:rgba(94,255,148,.5)}
 .chip{border-radius:3px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;font-size:11px}
 /* keep the caret a hint, not a banner, and drop it on narrow screens */
-.hero-name::after{font-size:.72em;vertical-align:.04em}
-@media (max-width:620px){ .hero-name::after{display:none} }
 /* console legibility pass: greys from the old palette clash on the green ground */
 .hero-meta{color:#a4d8b8}
 .hero-meta li:not(:last-child)::after{background:#3f7a58}
@@ -1263,4 +1260,6 @@ body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;
 .viz-log i{color:#a9d9bb}
 .viz-pkts em,.viz-alert dt{color:#8fb59d}
 .viz-bar span{color:#bfe9cf}
-.hero-name::after{font-size:.5em}
+
+/* no caret in the hero name: it lands mid-name in Arabic and reads as a glitch */
+.hero-name::after{content:none}
