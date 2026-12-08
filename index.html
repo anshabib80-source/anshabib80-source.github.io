@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنس محمد عبد العزيز حبيب · أمن سيبراني وتحليل SOC</title>
+<meta name="description" content="أنس محمد عبد العزيز حبيب، طالب أمن سيبراني في جامعة المنوفية. تحقيقات DFIR وتحليل شبكات مكتوبة من البيانات الخام، وشهادتا Fortinet، وملف TryHackMe عام.">
+<meta name="theme-color" content="#0a0c0d">
+<meta property="og:title" content="Anas Mohamed Abdelaziz Habib · Cybersecurity student, SOC analyst in training">
+<meta property="og:description" content="DFIR and network investigations written from raw telemetry, one Fortinet certification, three completed TryHackMe paths, and a public profile.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<a class="skip" href="#work" data-ar="تجاوز إلى المحتوى" data-en="Skip to content">تجاوز إلى المحتوى</a>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">AH</span>
+      <span class="brand-txt">
+        <b data-ar="أنس حبيب" data-en="Anas Habib">أنس حبيب</b>
+        <i data-ar="أمن سيبراني" data-en="cybersecurity">أمن سيبراني</i>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#certs" data-ar="الشهادات" data-en="Credentials">الشهادات</a>
+      <a href="#work" data-ar="العمل" data-en="Work">العمل</a>
+      <a href="#thm" data-ar="التطبيق" data-en="Practice">التطبيق</a>
+      <a href="#toolkit" data-ar="الأدوات" data-en="Toolkit">الأدوات</a>
+      <a href="#about" data-ar="نبذة" data-en="About">نبذة</a>
+    </nav>
+    <div class="hdr-act">
+      <div class="langsw" id="langsw" role="group" aria-label="Language / اللغة">
+        <button class="langsw-btn is-on" type="button" data-set-lang="ar" aria-pressed="true">عربي</button>
+        <button class="langsw-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-lime btn-sm hdr-gh" href="https://github.com/anshabib80-source" target="_blank" rel="noopener">GitHub</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Sections">
+    <a href="#certs"><span>01</span><b data-ar="الشهادات" data-en="Credentials">الشهادات</b></a>
+    <a href="#work"><span>02</span><b data-ar="العمل" data-en="Work">العمل</b></a>
+    <a href="#thm"><span>03</span><b data-ar="التطبيق" data-en="Practice">التطبيق</b></a>
+    <a href="#toolkit"><span>04</span><b data-ar="الأدوات" data-en="Toolkit">الأدوات</b></a>
+    <a href="#about"><span>05</span><b data-ar="نبذة" data-en="About">نبذة</b></a>
+    <a href="#contact"><span>06</span><b data-ar="تواصل" data-en="Contact">تواصل</b></a>
+  </nav>
+  <div class="drawer-foot">
+    <a href="https://github.com/anshabib80-source" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/anashabib12" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://tryhackme.com/p/anshabib80" target="_blank" rel="noopener">TryHackMe ↗</a>
+  </div>
+</div>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <h1 class="hero-name"><span data-br data-ar="أنس محمد|عبد العزيز حبيب" data-en="Anas Mohamed|Abdelaziz Habib">أنس محمد<br>عبد العزيز حبيب</span></h1>
+    <div class="hero-copy">
+      <p class="hero-sub" data-ar="طالب أمن سيبراني · الفريق الأزرق / DFIR" data-en="Cybersecurity student · Blue team / DFIR">طالب أمن سيبراني · الفريق الأزرق / DFIR</p>
+      <p class="hero-lede" data-ar="أبدأ من البيانات الخام وأنتهي بخط زمني مكتوب: ماذا حدث، وما يقوله كل أثر، وما الذي كان سينبّه المحلل. أربعة تحقيقات منشورة، وشهادات موثّقة من Google وFortinet وEC-Council، وثلاثة مسارات TryHackMe مكتملة." data-en="I start from raw telemetry and end with a written timeline: what happened, which artefact says so, and what should have raised an alert. Four published investigations, verified credentials from Google, Fortinet and EC-Council, and three completed TryHackMe paths.">أبدأ من البيانات الخام وأنتهي بخط زمني مكتوب: ماذا حدث، وما يقوله كل أثر، وما الذي كان سينبّه المحلل. أربعة تحقيقات منشورة، وشهادات موثّقة من Google وFortinet وEC-Council، وثلاثة مسارات TryHackMe مكتملة.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="#work"><span data-ar="شاهد التحقيقات" data-en="See the investigations">شاهد التحقيقات</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://tryhackme.com/p/anshabib80" target="_blank" rel="noopener">TryHackMe<span class="arrow up" aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="hero-meta">
+        <li data-ar="المنوفية، مصر" data-en="Al Minufiyah, Egypt">المنوفية، مصر</li>
+        <li data-ar="جامعة المنوفية" data-en="Menoufia University">جامعة المنوفية</li>
+        <li>Google Cybersecurity · Fortinet NSE 4</li>
+      </ul>
+    </div>
+    <div class="hero-vis">
+      <div class="orbit">
+        <span class="ring r1" aria-hidden="true"></span>
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="ring r3" aria-hidden="true"></span>
+        <span class="sat s1" aria-hidden="true"></span>
+        <span class="sat s2" aria-hidden="true"></span>
+        <div class="portrait">
+          <img src="portrait.jpg" alt="أنس محمد عبد العزيز حبيب" width="960" height="1280">
+        </div>
+      </div>
+      <div class="term" dir="ltr" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>anas@dfir:~</span></div>
+        <pre class="term-body" id="term"></pre>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#figures" aria-hidden="true"><span></span></a>
+</section>
+
+<section class="figs" id="figures" aria-label="Numbers">
+  <div class="wrap figs-grid">
+    <div class="fig reveal"><b>02</b><span data-ar="شهادات مهنية" data-en="professional certifications">شهادات مهنية</span></div>
+    <div class="fig reveal"><b>03</b><span data-ar="مسارات TryHackMe" data-en="TryHackMe paths">مسارات TryHackMe</span></div>
+    <div class="fig reveal"><b>04</b><span data-ar="تحقيقات منشورة" data-en="published investigations">تحقيقات منشورة</span></div>
+    <div class="fig reveal"><b>Top&nbsp;1%</b><span data-ar="ترتيب TryHackMe" data-en="TryHackMe ranking">ترتيب TryHackMe</span></div>
+  </div>
+</section>
+
+<section class="sec" id="certs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span>01</span><span data-ar="الشهادات" data-en="Credentials">الشهادات</span></p>
+      <h2 data-ar="الشهادات والتدريب" data-en="Certifications and training">الشهادات والتدريب</h2>
+      <p class="sub" data-ar="شهادة Google للأمن السيبراني، وشهادة Fortinet NSE 4، وشهادة دورة EC-Council، وثلاثة مسارات TryHackMe مكتملة، ولكل بطاقة رابط التحقق الذي صدرت به." data-en="Google Cybersecurity, Fortinet NSE 4, the EC-Council course certificate, and three completed TryHackMe paths. Every card carries the verification link it was issued with.">شهادة Google للأمن السيبراني، وشهادة Fortinet NSE 4، وشهادة دورة EC-Council، وثلاثة مسارات TryHackMe مكتملة، ولكل بطاقة رابط التحقق الذي صدرت به.</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter credentials">
+      <button class="chip is-on" type="button" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+      <button class="chip" type="button" data-filter="fortinet">Fortinet</button>
+      <button class="chip" type="button" data-filter="thm">TryHackMe</button>
+      <button class="chip" type="button" data-filter="coursera">Coursera</button>
+      <button class="chip" type="button" data-filter="other" data-ar="أخرى" data-en="Other">أخرى</button>
+    </div>
+
+    <div class="cert-grid" id="certGrid">
+
+      <article class="cert reveal" data-cat="coursera">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">G</span>
+          <div>
+            <h3>Google Cybersecurity</h3>
+            <p class="cert-meta"><span data-ar="شهادة مهنية" data-en="Professional Certificate">شهادة مهنية</span> · Coursera · <span data-ar="مايو 2026" data-en="May 2026">مايو 2026</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="شهادة مهنية من Google عبر Coursera، تسع دورات: أساسيات الأمن السيبراني، وإدارة المخاطر، والشبكات وأمن الشبكات، وأدوات Linux وSQL، والأصول والتهديدات والثغرات، والكشف والاستجابة، وأتمتة المهام بـ Python، والاستعداد لوظيفة في المجال. مكتملة في 24 مايو 2026." data-en="A nine-course professional certificate from Google on Coursera: cybersecurity foundations, managing security risks, networks and network security, Linux and SQL, assets and vulnerabilities, detection and response, automating tasks with Python, and preparing for the job. Completed 24 May 2026.">شهادة مهنية من Google عبر Coursera، تسع دورات: أساسيات الأمن السيبراني، وإدارة المخاطر، والشبكات وأمن الشبكات، وأدوات Linux وSQL، والأصول والتهديدات والثغرات، والكشف والاستجابة، وأتمتة المهام بـ Python، والاستعداد لوظيفة في المجال. مكتملة في 24 مايو 2026.</p>
+        <ul class="chips"><li>Python</li><li>Linux</li><li>SQL</li><li>SIEM</li><li>IDS</li></ul>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://coursera.org/verify/professional-cert/HJ2X9ZG58J" target="_blank" rel="noopener"><span data-ar="تحقق على Coursera" data-en="Verify on Coursera">تحقق على Coursera</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </article>
+
+      <article class="cert reveal" data-cat="fortinet">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">NSE<br>4</span>
+          <div>
+            <h3>Fortinet NSE 4 Certified in FortiOS</h3>
+            <p class="cert-meta">Fortinet · <span data-ar="أكتوبر 2026" data-en="October 2026">أكتوبر 2026</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="تتحقق من قدرة الحاصل على تهيئة أجهزة FortiGate وتشغيلها وإدارتها لتأمين الشبكات والتطبيقات." data-en="Validates that the earner can configure, operate and administer FortiGate devices to secure networks and applications.">تتحقق من قدرة الحاصل على تهيئة أجهزة FortiGate وتشغيلها وإدارتها لتأمين الشبكات والتطبيقات.</p>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://www.credly.com/badges/631d1f4c-8d4a-40d5-a512-a85eff073eb8" target="_blank" rel="noopener"><span data-ar="تحقق على Credly" data-en="Verify on Credly">تحقق على Credly</span><span class="arrow up" aria-hidden="true">↗</span></a>
+          <button class="btn btn-ghost btn-xs" type="button" data-preview="nse4" data-ar="معاينة" data-en="Preview">معاينة</button>
+        </div>
+      </article>
+
+
+      <article class="cert reveal" data-cat="coursera">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">EC</span>
+          <div>
+            <h3>In the Trenches: Security Operations Center</h3>
+            <p class="cert-meta">EC-Council · Coursera · <span data-ar="مايو 2026" data-en="May 2026">مايو 2026</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="دورة من EC-Council تُقدَّم عبر Coursera، مكتملة في 1 مايو 2026. شهادة إتمام دورة، وليست شهادة مهنية من EC-Council." data-en="An EC-Council course delivered through Coursera, completed 1 May 2026. This is a course completion certificate, not an EC-Council professional certification.">دورة من EC-Council تُقدَّم عبر Coursera، مكتملة في 1 مايو 2026. شهادة إتمام دورة، وليست شهادة مهنية من EC-Council.</p>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://coursera.org/verify/C3CM4H12ETZA" target="_blank" rel="noopener"><span data-ar="تحقق على Coursera" data-en="Verify on Coursera">تحقق على Coursera</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+          <span class="cert-note" data-ar="دورة، وليست شهادة مهنية" data-en="A course, not a certification">دورة، وليست شهادة مهنية</span>
+        </div>
+      </article>
+
+      <article class="cert reveal" data-cat="thm">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">THM</span>
+          <div>
+            <h3>SOC Level 1</h3>
+            <p class="cert-meta">TryHackMe · <span data-ar="مسار مكتمل" data-en="path completed">مسار مكتمل</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="مسار SOC Level 1 على TryHackMe، مكتمل على الملف العام. من غرفه المكتملة: SOC Fundamentals، ودور محلل SOC في الفريق الأزرق، ومقدمة محلل أمني." data-en="The SOC Level 1 path on TryHackMe, completed on the public profile. Completed rooms include SOC Fundamentals, SOC Role in Blue Team and Security Analyst Intro.">مسار SOC Level 1 على TryHackMe، مكتمل على الملف العام. من غرفه المكتملة: SOC Fundamentals، ودور محلل SOC في الفريق الأزرق، ومقدمة محلل أمني.</p>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://tryhackme.com/path/outline/soclevel1" target="_blank" rel="noopener"><span data-ar="المسار على TryHackMe" data-en="The path on TryHackMe">المسار على TryHackMe</span><span class="arrow up" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="cert reveal" data-cat="thm">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">THM</span>
+          <div>
+            <h3>Cyber Security 101</h3>
+            <p class="cert-meta">TryHackMe · <span data-ar="مسار مكتمل" data-en="path completed">مسار مكتمل</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="مسار Cyber Security 101 على TryHackMe، مكتمل على الملف العام. الملف يعرض المسار كاملًا، ولا يعرض تاريخ إتمام لكل مسار." data-en="The Cyber Security 101 path on TryHackMe, completed on the public profile. The profile shows the path as completed; it does not show a per-path completion date.">مسار Cyber Security 101 على TryHackMe، مكتمل على الملف العام. الملف يعرض المسار كاملًا، ولا يعرض تاريخ إتمام لكل مسار.</p>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://tryhackme.com/path/outline/cybersecurity101" target="_blank" rel="noopener"><span data-ar="المسار على TryHackMe" data-en="The path on TryHackMe">المسار على TryHackMe</span><span class="arrow up" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="cert reveal" data-cat="thm">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">THM</span>
+          <div>
+            <h3>Pre Security</h3>
+            <p class="cert-meta">TryHackMe · <span data-ar="مسار مكتمل" data-en="path completed">مسار مكتمل</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="مسار Pre Security على TryHackMe، مكتمل على الملف العام. الملف يعرض المسار كاملًا، ولا يعرض تاريخ إتمام لكل مسار." data-en="The Pre Security path on TryHackMe, completed on the public profile. The profile shows the path as completed; it does not show a per-path completion date.">مسار Pre Security على TryHackMe، مكتمل على الملف العام. الملف يعرض المسار كاملًا، ولا يعرض تاريخ إتمام لكل مسار.</p>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://tryhackme.com/path/outline/presecurity" target="_blank" rel="noopener"><span data-ar="المسار على TryHackMe" data-en="The path on TryHackMe">المسار على TryHackMe</span><span class="arrow up" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+            <article class="cert reveal" data-cat="fortinet">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">FTAO</span>
+          <div>
+            <h3>Fortinet Academy: FortiOS 7.6 Administrator</h3>
+            <p class="cert-meta"><span data-ar="تدريب · الدفعة Forti-Tanta-6-2026" data-en="Training · cohort Forti-Tanta-6-2026">تدريب · الدفعة Forti-Tanta-6-2026</span></p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="مختبرات FortiGate عملية: SD-WAN، والتوافر العالي، والتشخيص والأداء. يونيو إلى أكتوبر 2026." data-en="Hands-on FortiGate labs: SD-WAN, high availability, and diagnostics and performance. June to October 2026.">مختبرات FortiGate عملية: SD-WAN، والتوافر العالي، والتشخيص والأداء. يونيو إلى أكتوبر 2026.</p>
+        <div class="cert-act">
+          <a class="btn btn-ghost btn-xs" href="https://www.credly.com/badges/7d4b7b9f-43f6-41ab-9d6b-fc9f30e1906f" target="_blank" rel="noopener"><span data-ar="شارة الدورة" data-en="Course badge">شارة الدورة</span><span class="arrow up" aria-hidden="true">↗</span></a>
+          <span class="cert-note" data-ar="دورة تدريبية، وليست شهادة منفصلة" data-en="A course, not a separate certification">دورة تدريبية، وليست شهادة منفصلة</span>
+        </div>
+      </article>
+
+            <article class="cert reveal" data-cat="other">
+        <div class="cert-top">
+          <span class="cert-badge" aria-hidden="true">HTB</span>
+          <div>
+            <h3>Hack The Box Academy</h3>
+            <p class="cert-meta">Hack The Box</p>
+          </div>
+        </div>
+        <p class="cert-desc" data-ar="مختبرات أمنية عملية على منصة Hack The Box Academy." data-en="Practical security labs on the Hack The Box Academy platform.">مختبرات أمنية عملية على منصة Hack The Box Academy.</p>
+        <div class="cert-act"><span class="cert-note" data-ar="تدريب عملي" data-en="Hands-on training">تدريب عملي</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span>02</span><span data-ar="العمل" data-en="Work">العمل</span></p>
+      <h2 data-ar="التحقيقات" data-en="Investigations">التحقيقات</h2>
+      <p class="sub" data-ar="كل تحقيق يبدأ بسؤال عن جهاز أو شبكة، وينتهي بخط زمني مكتوب: ما تُظهره الأدلة، ومن أي أثر جاءت، وما الذي كان سينبّه المحلل. الأربعة كلها على GitHub، بخطوات قابلة للتكرار." data-en="Each one starts with a question about a host or a network and ends with a written timeline: what the evidence shows, which artefact it came from, and what should have raised an alert. All four are on GitHub, step by step.">كل تحقيق يبدأ بسؤال عن جهاز أو شبكة، وينتهي بخط زمني مكتوب: ما تُظهره الأدلة، ومن أي أثر جاءت، وما الذي كان سينبّه المحلل. الأربعة كلها على GitHub، بخطوات قابلة للتكرار.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Investigation categories">
+      <button class="tab is-on" id="t-endpoint" role="tab" aria-selected="true" aria-controls="p-endpoint" type="button"><i aria-hidden="true">01</i><span data-ar="الطرفية والاستجابة" data-en="Endpoint / DFIR">الطرفية والاستجابة</span></button>
+      <button class="tab" id="t-network" role="tab" aria-selected="false" aria-controls="p-network" type="button"><i aria-hidden="true">02</i><span data-ar="تحليل الشبكة" data-en="Network">تحليل الشبكة</span></button>
+      <button class="tab" id="t-logs" role="tab" aria-selected="false" aria-controls="p-logs" type="button"><i aria-hidden="true">03</i><span data-ar="السجلات والويب" data-en="Logs / web">السجلات والويب</span></button>
+    </div>
+
+    <div class="panels">
+    <!--
+      ADD A PROJECT
+
+      Each panel below holds its cards. To add one, copy the card block at the end of
+      this comment into the panel it belongs to (#p-endpoint, #p-network or #p-logs),
+      just above that panel's "NEW PROJECT CARD GOES HERE" marker, then fill in both
+      languages. If the project is a new category, copy a whole
+      <div class="panel"> block plus its tab button and give both new ids.
+
+      Card block to copy:
+
+      <article class="card">
+        <div class="viz viz-alert" dir="ltr" aria-hidden="true">
+          <div class="viz-bar"><span>artefact.txt</span><span class="viz-tag">new</span></div>
+          <p class="alert-t">Replace with a small artefact visual</p>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag" data-ar="التصنيف" data-en="Category">التصنيف</span><span class="card-n">05</span></div>
+          <h3>Project title</h3>
+          <p data-ar="الوصف بالعربية" data-en="Description in English">الوصف بالعربية</p>
+          <ul class="chips"><li>Tool</li></ul>
+          <a class="card-link" href="https://example.com" target="_blank" rel="noopener"><span data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </article>
+    -->
+
+      <div class="panel is-on" id="p-endpoint" role="tabpanel" aria-labelledby="t-endpoint" tabindex="0">
+        <article class="card card-lead">
+          <div class="viz viz-log" dir="ltr" aria-hidden="true">
+            <div class="viz-bar"><span>sysmon.evtx</span><span class="viz-tag">7 stages</span></div>
+            <ol>
+              <li><em>06:12:04</em><span class="eid">1</span><b>winword.exe</b><i>parent of powershell</i></li>
+              <li class="hot"><em>06:12:06</em><span class="eid">1</span><b>powershell.exe</b><i>-enc SQBFAFgA...</i></li>
+              <li><em>06:12:31</em><span class="eid">3</span><b>rundll32.exe</b><i>stage2.dll,Run</i></li>
+              <li><em>06:14:02</em><span class="eid">22</span><b>dns.exe</b><i>query cdn-sync.top</i></li>
+              <li><em>06:19:48</em><span class="eid">10</span><b>lsass.exe</b><i>handle 0x1f4 requested</i></li>
+              <li><em>06:24:10</em><span class="eid">11</span><b>svchost.exe</b><i>file created: tsk.exe</i></li>
+              <li><em>06:31:55</em><span class="eid">1</span><b>cmd.exe</b><i>whoami /priv</i></li>
+            </ol>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag" data-ar="استجابة الحوادث · طرفية" data-en="DFIR · Endpoint">استجابة الحوادث · طرفية</span><span class="card-n">01</span></div>
+            <h3 data-ar="Tempest: استجابة للحوادث على جهاز Windows مخترق" data-en="Tempest: DFIR on a compromised Windows host">Tempest: استجابة للحوادث على جهاز Windows مخترق</h3>
+            <p data-ar="إعادة بناء كاملة لحادثة على جهاز Windows في مختبر: مستند Word خبيث، والحِمل الذي أسقطه في المرحلة الثانية، وحركة القيادة والتحكم، والاستطلاع الداخلي، ورفع الصلاحيات، والسيطرة الكاملة على الجهاز. بُنيت من بيانات Sysmon وسجلات أحداث Windows والتقاط الحزم، ثم رُبطت في خط زمني واحد على سبع مراحل." data-en="A full incident reconstruction on a Windows lab machine: a malicious Word document, the stage-2 payload it dropped, command-and-control traffic, internal reconnaissance, privilege escalation, and the fully owned host. Built from Sysmon telemetry, parsed Windows event logs and packet captures, then correlated into one timeline across seven stages.">إعادة بناء كاملة لحادثة على جهاز Windows في مختبر: مستند Word خبيث، والحِمل الذي أسقطه في المرحلة الثانية، وحركة القيادة والتحكم، والاستطلاع الداخلي، ورفع الصلاحيات، والسيطرة الكاملة على الجهاز. بُنيت من بيانات Sysmon وسجلات أحداث Windows والتقاط الحزم، ثم رُبطت في خط زمني واحد على سبع مراحل.</p>
+            <ul class="chips">
+              <li>Sysmon</li><li>Windows Event Logs</li><li>EvtxECmd</li><li>Timeline Explorer</li><li>SysmonView</li><li>Wireshark</li><li>Brim</li>
+            </ul>
+            <a class="card-link" href="https://github.com/anshabib80-source/Tempest-Incident-Investigation" target="_blank" rel="noopener"><span data-ar="اقرأ التحقيق" data-en="Read the investigation">اقرأ التحقيق</span><span class="arrow up" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <!-- NEW PROJECT CARD GOES HERE -->
+      </div>
+
+      <div class="panel" id="p-network" role="tabpanel" aria-labelledby="t-network" tabindex="0" hidden>
+        <article class="card">
+          <div class="viz viz-pkts" dir="ltr" aria-hidden="true">
+            <div class="viz-bar"><span>capture.pcapng</span><span class="viz-tag">4 channels</span></div>
+            <ul>
+              <li><span>DNS</span><i style="--w:72%"></i><em>1,204</em></li>
+              <li><span>HTTP</span><i style="--w:54%"></i><em>812</em></li>
+              <li class="hot"><span>FTP</span><i style="--w:38%"></i><em>418</em></li>
+              <li><span>ICMP</span><i style="--w:24%"></i><em>96</em></li>
+            </ul>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag" data-ar="شبكة · كشف" data-en="Network · Detection">شبكة · كشف</span><span class="card-n">02</span></div>
+            <h3 data-ar="تسريب بيانات عبر أربع قنوات" data-en="Data exfiltration over four channels">تسريب بيانات عبر أربع قنوات</h3>
+            <p data-ar="استعلامات DNS، ونقل عبر FTP، وطلبات HTTP أكبر من المعتاد، وحزم ICMP كبيرة تحمل حِملًا مُرمَّزًا، كل قناة على حدة. كل تحقيق ينتهي بالمؤشرات التي تستحق التنبيه، وبالربط الذي يفصلها عن الحركة العادية." data-en="DNS queries, FTP transfers, oversized HTTP POSTs and large ICMP packets carrying encoded payloads, analysed one channel at a time. Each write-up ends with the indicators worth alerting on and the correlation that separates them from ordinary traffic.">استعلامات DNS، ونقل عبر FTP، وطلبات HTTP أكبر من المعتاد، وحزم ICMP كبيرة تحمل حِملًا مُرمَّزًا، كل قناة على حدة. كل تحقيق ينتهي بالمؤشرات التي تستحق التنبيه، وبالربط الذي يفصلها عن الحركة العادية.</p>
+            <ul class="chips"><li>Wireshark</li><li>Splunk</li><li>CyberChef</li></ul>
+            <a class="card-link" href="https://github.com/anshabib80-source/Data-Exfiltration-Detection" target="_blank" rel="noopener"><span data-ar="اقرأ التحقيق" data-en="Read the investigation">اقرأ التحقيق</span><span class="arrow up" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="viz viz-alert" dir="ltr" aria-hidden="true">
+            <div class="viz-bar"><span>ids.alert</span><span class="viz-tag red">high</span></div>
+            <p class="alert-t">ARP mapping changed</p>
+            <dl>
+              <div><dt>ip</dt><dd>192.168.10.1</dd></div>
+              <div><dt>mac</dt><dd>00:0c:29:4f:1a:7e</dd></div>
+              <div><dt>was</dt><dd>00:50:56:c0:00:08</dd></div>
+            </dl>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag" data-ar="شبكة · تحليل" data-en="Network · Analysis">شبكة · تحليل</span><span class="card-n">03</span></div>
+            <h3 data-ar="هجوم الوسيط كما يظهر على الشبكة" data-en="Man-in-the-middle, seen from the wire">هجوم الوسيط كما يظهر على الشبكة</h3>
+            <p data-ar="تسميم ARP وDNS على قطاع مختبر، ثم كيف يبدو الاعتراض فعليًا في الالتقاط: خرائط IP إلى MAC مسمومة، وإجابات DNS مزوّرة، وما يستطيع المحلل رؤيته داخل TLS وما لا يستطيع. ينتهي بمؤشرات الكشف وبالضوابط التي كانت ستمنعه." data-en="ARP and DNS spoofing on a lab segment, then what the interception actually looks like in a capture: poisoned IP-to-MAC mappings, forged DNS answers, and what an analyst can and cannot see inside TLS. Closes with the detection indicators and the controls that would have stopped it.">تسميم ARP وDNS على قطاع مختبر، ثم كيف يبدو الاعتراض فعليًا في الالتقاط: خرائط IP إلى MAC مسمومة، وإجابات DNS مزوّرة، وما يستطيع المحلل رؤيته داخل TLS وما لا يستطيع. ينتهي بمؤشرات الكشف وبالضوابط التي كانت ستمنعه.</p>
+            <ul class="chips"><li>Wireshark</li><li>ARP</li><li>DNS</li><li>TLS</li></ul>
+            <a class="card-link" href="https://github.com/anshabib80-source/MITM-Attack-Analysis-" target="_blank" rel="noopener"><span data-ar="اقرأ التحقيق" data-en="Read the investigation">اقرأ التحقيق</span><span class="arrow up" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <!-- NEW PROJECT CARD GOES HERE -->
+      </div>
+
+      <div class="panel" id="p-logs" role="tabpanel" aria-labelledby="t-logs" tabindex="0" hidden>
+        <article class="card">
+          <div class="viz viz-http" dir="ltr" aria-hidden="true">
+            <div class="viz-bar"><span>access.log</span><span class="viz-tag">POST</span></div>
+            <ol>
+              <li><em>10.0.4.21</em><span class="st">200</span><i>GET /wp-login.php</i></li>
+              <li><em>10.0.4.21</em><span class="st">302</span><i>POST /wp-login.php</i></li>
+              <li class="hot"><em>10.0.4.21</em><span class="st">200</span><i>POST /wp-content/uploads/x.php</i></li>
+              <li><em>10.0.4.21</em><span class="st w">404</span><i>GET /shell.php?c=id</i></li>
+            </ol>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag" data-ar="تحليل سجلات · ويب" data-en="Log analysis · Web">تحليل سجلات · ويب</span><span class="card-n">04</span></div>
+            <h3 data-ar="شِل ويب على خادم WordPress" data-en="Web shell on a WordPress host">شِل ويب على خادم WordPress</h3>
+            <p data-ar="شِل ويب مشتبه به على خادم WordPress. البداية من سجلات وصول Apache: أنماط الطلبات وأكواد الاستجابة وطلبات POST، مع فك ترميز المعاملات في CyberChef. ثم النشاط نفسه في Wireshark، بمتابعة تدفقات TCP واحدة واحدة لرؤية الطلبات والاستجابات جنبًا إلى جنب." data-en="A suspected web shell on a WordPress server. Apache access logs first: request patterns, response codes and POSTs, with encoded parameters decoded in CyberChef. Then the same activity in Wireshark, following individual TCP streams to see the requests and responses side by side.">شِل ويب مشتبه به على خادم WordPress. البداية من سجلات وصول Apache: أنماط الطلبات وأكواد الاستجابة وطلبات POST، مع فك ترميز المعاملات في CyberChef. ثم النشاط نفسه في Wireshark، بمتابعة تدفقات TCP واحدة واحدة لرؤية الطلبات والاستجابات جنبًا إلى جنب.</p>
+            <ul class="chips"><li>Apache access logs</li><li>Wireshark</li><li>CyberChef</li></ul>
+            <a class="card-link" href="https://github.com/anshabib80-source/Web-Shell-Detection" target="_blank" rel="noopener"><span data-ar="اقرأ التحقيق" data-en="Read the investigation">اقرأ التحقيق</span><span class="arrow up" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <!-- NEW PROJECT CARD GOES HERE -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="thm">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span>03</span><span data-ar="التطبيق" data-en="Practice">التطبيق</span></p>
+      <h2>TryHackMe</h2>
+      <p class="sub" data-ar="هنا يحدث معظم العمل اليدوي. الملف عام، وكل رقم في هذا القسم مقروء منه اليوم، بلا تقريب." data-en="Where most of the hands-on work happens. The profile is public, and every number in this section is read from it today, unrounded.">هنا يحدث معظم العمل اليدوي. الملف عام، وكل رقم في هذا القسم مقروء منه اليوم، بلا تقريب.</p>
+    </div>
+
+    <div class="thm reveal">
+      <div class="thm-left">
+        <div class="thm-stats">
+          <div><span data-ar="الترتيب" data-en="Ranking">الترتيب</span><b>Top 1%</b></div>
+          <div><span data-ar="درجة القدرة" data-en="Capability score">درجة القدرة</span><b>61</b></div>
+          <div><span data-ar="أعلى دوري" data-en="Highest league">أعلى دوري</span><b>Ruby</b></div>
+          <div><span data-ar="أطول سلسلة" data-en="Longest streak">أطول سلسلة</span><b>156 <i data-ar="يومًا" data-en="days">يومًا</i></b></div>
+        </div>
+        <p class="thm-id">anshabib80 · <span data-ar="منذ فبراير 2026" data-en="since February 2026">منذ فبراير 2026</span> · <span data-ar="مصر" data-en="Egypt">مصر</span> · <span data-ar="35 سؤالًا محلولًا" data-en="35 questions answered">35 سؤالًا محلولًا</span></p>
+        <p class="thm-note" data-ar="TryHackMe يقيّم كل حساب على المقياس نفسه ويرتبه مقابل المنصة كلها. الترتيب موقع على المنصة وليس شهادة: يقول إن الغرف والمسارات خلفه قد أُنجزت فعلًا، على ملف يمكن لأي شخص فتحه والتأكد منه." data-en="TryHackMe scores every account on the same scale and ranks it against the whole platform. A rank is a position, not a certificate: it says the rooms and paths behind it were worked through, on a profile anyone can open.">TryHackMe يقيّم كل حساب على المقياس نفسه ويرتبه مقابل المنصة كلها. الترتيب موقع على المنصة وليس شهادة: يقول إن الغرف والمسارات خلفه قد أُنجزت فعلًا، على ملف يمكن لأي شخص فتحه والتأكد منه.</p>
+      </div>
+      <div class="thm-right">
+        <p class="thm-lab"><span data-ar="المسارات المكتملة" data-en="Paths completed">المسارات المكتملة</span><b>3</b></p>
+        <p class="thm-rooms" data-ar="المسارات الثلاثة معروضة كشهادات في قسم الشهادات أعلاه، لكل مسار بطاقته ورابطه على TryHackMe." data-en="The three completed paths are listed as certificates in the section above, one card each with its link on TryHackMe.">المسارات الثلاثة معروضة كشهادات في قسم الشهادات أعلاه، لكل مسار بطاقته ورابطه على TryHackMe.</p>
+        <a class="card-link" href="#certs"><span data-ar="اذهب إلى الشهادات" data-en="See the certificates">اذهب إلى الشهادات</span><span class="arrow up" aria-hidden="true">↑</span></a>
+        <p class="thm-lab"><span data-ar="شارات على الملف" data-en="Badges on the profile">شارات على الملف</span><b>5</b></p>
+        <ul class="chips">
+          <li>First Four</li><li>First Step into SOC</li><li>3 Day Streak</li><li>SOC Apprentice</li><li>First alert closed</li>
+        </ul>
+        <p class="thm-rooms" data-ar="من الغرف المكتملة: SOC Fundamentals، ودور محلل SOC في الفريق الأزرق، ومقدمة محلل أمني." data-en="Completed rooms include SOC Fundamentals, SOC Role in Blue Team and Security Analyst Intro.">من الغرف المكتملة: SOC Fundamentals، ودور محلل SOC في الفريق الأزرق، ومقدمة محلل أمني.</p>
+        <a class="btn btn-lime btn-sm" href="https://tryhackme.com/p/anshabib80" target="_blank" rel="noopener"><span data-ar="افتح الملف" data-en="Open the profile">افتح الملف</span><span class="arrow up" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-band" id="toolkit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span>04</span><span data-ar="الأدوات" data-en="Toolkit">الأدوات</span></p>
+      <h2 data-ar="بماذا أعمل" data-en="What I work with">بماذا أعمل</h2>
+      <p class="sub" data-ar="الأدوات التي تقف خلف التحقيقات، والتدريب الذي جاءت منه." data-en="The tools behind the investigations, and the training they came from.">الأدوات التي تقف خلف التحقيقات، والتدريب الذي جاءت منه.</p>
+    </div>
+    <div class="tool-grid reveal">
+      <div class="tool-col">
+        <p class="tool-lab" data-ar="التدريب" data-en="Training">التدريب</p>
+        <ul class="train">
+          <li>
+            <b>Fortinet Academy: FortiOS 7.6 Administrator (FTAO)</b>
+            <span class="tm" data-ar="الدفعة Forti-Tanta-6-2026 · يونيو – أكتوبر 2026" data-en="Cohort Forti-Tanta-6-2026 · Jun – Oct 2026">الدفعة Forti-Tanta-6-2026 · يونيو – أكتوبر 2026</span>
+            <p data-ar="مختبرات FortiGate عملية: SD-WAN، والتوافر العالي، والتشخيص والأداء." data-en="Hands-on FortiGate labs: SD-WAN, high availability, and diagnostics and performance.">مختبرات FortiGate عملية: SD-WAN، والتوافر العالي، والتشخيص والأداء.</p>
+          </li>
+          <li><b>Hack The Box Academy</b><span class="tm" data-ar="مختبرات أمنية عملية" data-en="Practical security labs">مختبرات أمنية عملية</span></li>
+        </ul>
+      </div>
+      <div class="tool-col">
+        <p class="tool-lab" data-ar="الأدوات" data-en="Tools">الأدوات</p>
+        <dl class="tools">
+          <div><dt data-ar="الطرفية" data-en="Endpoint">الطرفية</dt><dd>Sysmon, Windows Event Logs, EvtxECmd, Timeline Explorer, SysmonView</dd></div>
+          <div><dt data-ar="الشبكة" data-en="Network">الشبكة</dt><dd>Wireshark, Brim, Apache and web server logs</dd></div>
+          <div><dt data-ar="SIEM والتحليل" data-en="SIEM and analysis">SIEM والتحليل</dt><dd>Splunk, CyberChef</dd></div>
+          <div><dt data-ar="المنصات والبرمجة" data-en="Platforms and code">المنصات والبرمجة</dt><dd>FortiGate / FortiOS, Python</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="project">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span>05</span><span data-ar="المشروع" data-en="Project">المشروع</span></p>
+      <h2 data-ar="مشروع التخرج" data-en="Final-year project">مشروع التخرج</h2>
+    </div>
+    <article class="proj reveal">
+      <div>
+        <h3 data-ar="ملخّص بريد إلكتروني بالذكاء الاصطناعي" data-en="AI email summarizer">ملخّص بريد إلكتروني بالذكاء الاصطناعي</h3>
+        <p data-ar="مشروع تخرجي في السنة الأخيرة: خدمة تأخذ رسالة بريد إلكتروني وتُرجع ملخصًا قصيرًا لها، مبنية على FastAPI وواجهة Gemini." data-en="My final-year engineering project: a service that takes an email and returns a short summary of it, built with FastAPI and the Gemini API.">مشروع تخرجي في السنة الأخيرة: خدمة تأخذ رسالة بريد إلكتروني وتُرجع ملخصًا قصيرًا لها، مبنية على FastAPI وواجهة Gemini.</p>
+      </div>
+      <ul class="chips"><li>FastAPI</li><li>Gemini API</li><li>Python</li></ul>
+    </article>
+
+    <div class="repos reveal">
+      <div class="repos-head">
+        <h3 data-ar="مستودعات على GitHub" data-en="Repositories on GitHub">مستودعات على GitHub</h3>
+        <a class="repos-all" href="https://github.com/anshabib80-source?tab=repositories" target="_blank" rel="noopener"><span data-ar="كل المستودعات" data-en="All repositories">كل المستودعات</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+      </div>
+      <ul class="repo-list">
+        <li><details class="repo">
+          <summary>
+            <b class="repo-name">Tempest-Incident-Investigation</b>
+            <span class="repo-desc" data-ar="تحقيق استجابة للحوادث على جهاز Windows مخترق، من سجلات Sysmon وأحداث Windows إلى حركة الشبكة." data-en="DFIR investigation of a compromised Windows workstation using Sysmon, Windows event logs and network traffic.">تحقيق استجابة للحوادث على جهاز Windows مخترق، من سجلات Sysmon وأحداث Windows إلى حركة الشبكة.</span>
+            <span class="repo-tech">Sysmon · Windows Event Logs · EvtxECmd · Timeline Explorer · SysmonView · Wireshark · Brim</span>
+            <span class="arrow up repo-arrow" aria-hidden="true">&#8599;</span>
+          </summary>
+          <div class="repo-body">
+            <dl class="repo-facts">
+        <div><dt data-ar="السيناريو" data-en="Scenario">السيناريو</dt><dd data-ar="غرفة ⁦Tempest⁩ على ⁦TryHackMe:⁩ محطة ويندوز مخترقة، من المستند الأول حتى سيطرة كاملة على الجهاز، والأدلة محفوظة في سبع مراحل⁦.⁩" data-en="The Tempest room on TryHackMe: a compromised Windows workstation followed from the first document to full control of the machine, with evidence kept across seven stages.">غرفة ⁦Tempest⁩ على ⁦TryHackMe:⁩ محطة ويندوز مخترقة، من المستند الأول حتى سيطرة كاملة على الجهاز، والأدلة محفوظة في سبع مراحل⁦.⁩</dd></div>
+        <div><dt data-ar="ما فعلته" data-en="What I did">ما فعلته</dt><dd data-ar="بدأت من سلسلة العمليات في ⁦Sysmon (Event ID 1)⁩ وربطتها بأحداث ⁦Windows⁩ بعد فكّها بـ ⁦EvtxECmd⁩، ورتّبت المراحل السبع على خط زمني واحد في ⁦Timeline Explorer⁩، وقرأت أحداث ⁦Sysmon⁩ في ⁦SysmonView⁩، ثم وصلت التيليمتري الطرفية بحركة الشبكة في ⁦Brim⁩ و⁦Wireshark.⁩" data-en="Started from the process chain in Sysmon (Event ID 1), tied it to the Windows event logs after parsing them with EvtxECmd, ordered the seven stages on one timeline in Timeline Explorer, read the Sysmon events in SysmonView, then joined the endpoint telemetry to the network traffic in Brim and Wireshark.">بدأت من سلسلة العمليات في ⁦Sysmon (Event ID 1)⁩ وربطتها بأحداث ⁦Windows⁩ بعد فكّها بـ ⁦EvtxECmd⁩، ورتّبت المراحل السبع على خط زمني واحد في ⁦Timeline Explorer⁩، وقرأت أحداث ⁦Sysmon⁩ في ⁦SysmonView⁩، ثم وصلت التيليمتري الطرفية بحركة الشبكة في ⁦Brim⁩ و⁦Wireshark.⁩</dd></div>
+        <div><dt data-ar="ما وجدته" data-en="What I found">ما وجدته</dt><dd data-ar="سلسلة أوامر ⁦Base64⁩ داخل المستند، ثم طلب من ⁦192.168.254.1⁩ إلى ⁦167.71.199.191⁩ يحمل ⁦Host phishteam.xyz⁩ ومسار ⁦/ad2cdc07/index.html⁩، بوكيل مستخدم ينتحل ⁦Microsoft Office Existence Discovery.⁩ الالتقاط مؤرخ ⁦2022-⁠⁠06-⁠⁠20T17:13:31Z.⁩" data-en="A Base64 char-array command inside the document, then a request from 192.168.254.1 to 167.71.199.191 carrying Host phishteam.xyz and the path /ad2cdc07/index.html, with a user agent posing as Microsoft Office Existence Discovery. The capture is stamped 2022-06-20T17:13:31Z.">سلسلة أوامر ⁦Base64⁩ داخل المستند، ثم طلب من ⁦192.168.254.1⁩ إلى ⁦167.71.199.191⁩ يحمل ⁦Host phishteam.xyz⁩ ومسار ⁦/ad2cdc07/index.html⁩، بوكيل مستخدم ينتحل ⁦Microsoft Office Existence Discovery.⁩ الالتقاط مؤرخ ⁦2022-⁠⁠06-⁠⁠20T17:13:31Z.⁩</dd></div>
+        <div><dt data-ar="ما يثبته" data-en="What it proves">ما يثبته</dt><dd data-ar="القدرة على أخذ اختراق طرفية من بيانات خام إلى خط زمني مرتّب بالمراحل، مع دليل مكتوب لكل خطوة⁦.⁩" data-en="Taking an endpoint compromise from raw telemetry to a staged timeline, with a written report behind each step.">القدرة على أخذ اختراق طرفية من بيانات خام إلى خط زمني مرتّب بالمراحل، مع دليل مكتوب لكل خطوة⁦.⁩</dd></div>
+            </dl>
+                        <div class="repo-shots">
+              <figure>
+                <a href="evidence/tempest-timeline.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/tempest-timeline.jpg" alt="Sysmon process timeline filtered to the compromised user, showing the discovery commands and the reverse SOCKS client." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="خط زمني لأحداث ⁦Sysmon⁩ مرشّح على حساب المستخدم المخترق، وفيه أوامر الاستكشاف وعميل ⁦SOCKS⁩ العكسي." data-en="Sysmon process timeline filtered to the compromised user, showing the discovery commands and the reverse SOCKS client.">خط زمني لأحداث ⁦Sysmon⁩ مرشّح على حساب المستخدم المخترق، وفيه أوامر الاستكشاف وعميل ⁦SOCKS⁩ العكسي.</figcaption>
+              </figure>
+              <figure>
+                <a href="evidence/tempest-http.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/tempest-http.jpg" alt="HTTP stream showing Host: phishteam.xyz, the document path and the spoofed user agent." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="تدفق ⁦HTTP⁩ يظهر ⁦Host: phishteam.xyz⁩ ومسار المستند ووكيل المستخدم المنتحل." data-en="HTTP stream showing Host: phishteam.xyz, the document path and the spoofed user agent.">تدفق ⁦HTTP⁩ يظهر ⁦Host: phishteam.xyz⁩ ومسار المستند ووكيل المستخدم المنتحل.</figcaption>
+              </figure>
+              <figure>
+                <a href="evidence/tempest-accounts.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/tempest-accounts.jpg" alt="New-account events (4720) created after the machine was taken over." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="أحداث إنشاء حسابات جديدة ⁦(4720)⁩ بعد الاستيلاء على الجهاز." data-en="New-account events (4720) created after the machine was taken over.">أحداث إنشاء حسابات جديدة ⁦(4720)⁩ بعد الاستيلاء على الجهاز.</figcaption>
+              </figure>
+            </div>
+<a class="repo-link" href="https://github.com/anshabib80-source/Tempest-Incident-Investigation" target="_blank" rel="noopener"><span data-ar="افتح المستودع" data-en="Open the repository">افتح المستودع</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+            <p class="repo-url"><code>https://github.com/anshabib80-source/Tempest-Incident-Investigation</code></p>
+          </div>
+        </details></li>
+        <li><details class="repo">
+          <summary>
+            <b class="repo-name">Web-Shell-Detection</b>
+            <span class="repo-desc" data-ar="كشف شِل ويب والتحقيق فيه عبر تحليل السجلات وفحص نظام الملفات وحركة الشبكة." data-en="Web shell detection and investigation through log analysis, file-system checks and network traffic.">كشف شِل ويب والتحقيق فيه عبر تحليل السجلات وفحص نظام الملفات وحركة الشبكة.</span>
+            <span class="repo-tech">Apache access logs · Wireshark · CyberChef</span>
+            <span class="arrow up repo-arrow" aria-hidden="true">&#8599;</span>
+          </summary>
+          <div class="repo-body">
+            <dl class="repo-facts">
+        <div><dt data-ar="السيناريو" data-en="Scenario">السيناريو</dt><dd data-ar="مختبر على ⁦TryHackMe:⁩ شِل ويب على خادم ⁦WordPress⁩، من سجل وصول ⁦Apache⁩ إلى تدفقات ⁦TCP⁩، مع فك ترميز المعاملات في ⁦CyberChef.⁩" data-en="A TryHackMe lab: a web shell on a WordPress host, from the Apache access log to the TCP streams, with encoded parameters decoded in CyberChef.">مختبر على ⁦TryHackMe:⁩ شِل ويب على خادم ⁦WordPress⁩، من سجل وصول ⁦Apache⁩ إلى تدفقات ⁦TCP⁩، مع فك ترميز المعاملات في ⁦CyberChef.⁩</dd></div>
+        <div><dt data-ar="ما فعلته" data-en="What I did">ما فعلته</dt><dd data-ar="راجعت ⁦access.log⁩ لطلبات ⁦HTTP⁩ المشبوهة وأكواد الاستجابة وطلبات ⁦POST⁩، وفككت المحتوى المرمّز في ⁦CyberChef⁩، ثم رشّحت حركة ⁦HTTP⁩ في ⁦Wireshark⁩ ومشيت الجلسات في ⁦TCP stream⁩ واحدًا واحدًا⁦.⁩" data-en="Reviewed access.log for suspicious HTTP requests, response codes and POST activity, decoded the encoded content in CyberChef, then filtered HTTP in Wireshark and walked the traffic stream by stream.">راجعت ⁦access.log⁩ لطلبات ⁦HTTP⁩ المشبوهة وأكواد الاستجابة وطلبات ⁦POST⁩، وفككت المحتوى المرمّز في ⁦CyberChef⁩، ثم رشّحت حركة ⁦HTTP⁩ في ⁦Wireshark⁩ ومشيت الجلسات في ⁦TCP stream⁩ واحدًا واحدًا⁦.⁩</dd></div>
+        <div><dt data-ar="ما وجدته" data-en="What I found">ما وجدته</dt><dd data-ar="من ⁦203.0.113.66⁩ عند ⁦17/Jul/2025 05:09:27⁩ رُفع ⁦shadyshell.php⁩ عبر ⁦upload_form.php⁩ في مجلد ⁦uploads⁩ بردّ ⁦200⁩، ثم أوامر ⁦whoami⁩ و⁦id⁩ و⁦uname -⁠⁠a⁩ و⁦cat /etc/passwd⁩ عبره بوكيل ⁦curl/8.14.1⁩، وأخيرًا ⁦wget⁩ لملف ⁦linpeas.sh⁩ من ⁦203.0.113.66:8000.⁩" data-en="From 203.0.113.66 at 17/Jul/2025 05:09:27 shadyshell.php was uploaded through upload_form.php in the uploads folder, answered 200, then whoami, id, uname -a and cat /etc/passwd ran through it with the curl/8.14.1 agent, and finally a wget of linpeas.sh from 203.0.113.66:8000.">من ⁦203.0.113.66⁩ عند ⁦17/Jul/2025 05:09:27⁩ رُفع ⁦shadyshell.php⁩ عبر ⁦upload_form.php⁩ في مجلد ⁦uploads⁩ بردّ ⁦200⁩، ثم أوامر ⁦whoami⁩ و⁦id⁩ و⁦uname -⁠⁠a⁩ و⁦cat /etc/passwd⁩ عبره بوكيل ⁦curl/8.14.1⁩، وأخيرًا ⁦wget⁩ لملف ⁦linpeas.sh⁩ من ⁦203.0.113.66:8000.⁩</dd></div>
+        <div><dt data-ar="ما يثبته" data-en="What it proves">ما يثبته</dt><dd data-ar="الانتقال بين مصدرين للسجلات، سجل الخادم والحزم، للوصول إلى النشاط المشبوه نفسه من جهتين⁦.⁩" data-en="Moving between two evidence sources, the server log and the packets, to reach the same suspicious activity from both sides.">الانتقال بين مصدرين للسجلات، سجل الخادم والحزم، للوصول إلى النشاط المشبوه نفسه من جهتين⁦.⁩</dd></div>
+            </dl>
+                        <div class="repo-shots">
+              <figure>
+                <a href="evidence/shell-post.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/shell-post.jpg" alt="The Apache log: the shell upload, then the commands run through it." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="سجل ⁦Apache⁩: رفع الشِل ثم تنفيذ الأوامر عبره." data-en="The Apache log: the shell upload, then the commands run through it.">سجل ⁦Apache⁩: رفع الشِل ثم تنفيذ الأوامر عبره.</figcaption>
+              </figure>
+              <figure>
+                <a href="evidence/shell-404.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/shell-404.jpg" alt="Scanning from the same address across admin paths, all answered 404." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="مسح من العنوان نفسه على مسارات إدارية، كلها بردّ ⁦404.⁩" data-en="Scanning from the same address across admin paths, all answered 404.">مسح من العنوان نفسه على مسارات إدارية، كلها بردّ ⁦404.⁩</figcaption>
+              </figure>
+            </div>
+<a class="repo-link" href="https://github.com/anshabib80-source/Web-Shell-Detection" target="_blank" rel="noopener"><span data-ar="افتح المستودع" data-en="Open the repository">افتح المستودع</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+            <p class="repo-url"><code>https://github.com/anshabib80-source/Web-Shell-Detection</code></p>
+          </div>
+        </details></li>
+        <li><details class="repo">
+          <summary>
+            <b class="repo-name">Data-Exfiltration-Detection</b>
+            <span class="repo-desc" data-ar="تحقيق في أساليب تسريب البيانات: تحليل حركة الشبكة، ومؤشرات الكشف، ووسائل الدفاع." data-en="Investigation of data exfiltration techniques: network traffic analysis, detection indicators and defensive measures.">تحقيق في أساليب تسريب البيانات: تحليل حركة الشبكة، ومؤشرات الكشف، ووسائل الدفاع.</span>
+            <span class="repo-tech">Wireshark · Splunk · CyberChef</span>
+            <span class="arrow up repo-arrow" aria-hidden="true">&#8599;</span>
+          </summary>
+          <div class="repo-body">
+            <dl class="repo-facts">
+        <div><dt data-ar="السيناريو" data-en="Scenario">السيناريو</dt><dd data-ar="غرفة ⁦Data Exfiltration Detection⁩ على ⁦TryHackMe:⁩ أربع قنوات تسريب في مختبر واحد، ⁦DNS⁩ و⁦FTP⁩ و⁦HTTP⁩ و⁦ICMP⁩، كل قناة على حدة⁦.⁩" data-en="The Data Exfiltration Detection room on TryHackMe: four exfiltration channels in one lab, DNS, FTP, HTTP and ICMP, each handled on its own.">غرفة ⁦Data Exfiltration Detection⁩ على ⁦TryHackMe:⁩ أربع قنوات تسريب في مختبر واحد، ⁦DNS⁩ و⁦FTP⁩ و⁦HTTP⁩ و⁦ICMP⁩، كل قناة على حدة⁦.⁩</dd></div>
+        <div><dt data-ar="ما فعلته" data-en="What I did">ما فعلته</dt><dd data-ar="في كل قناة بدأت من فلتر في ⁦Wireshark⁩ ثم ربطته بسجلات في ⁦Splunk. DNS:⁩ الاستعلامات بلا استجابة ⁦(dns.flags.response == 0)⁩ ثم الطويلة ⁦(frame.len > 70)⁩، مع عدّ الاستعلامات لكل عنوان مصدر وعزل ما يزيد على ⁦30⁩ حرفًا⁦. FTP:⁩ أوامر الرفع ⁦(ftp contains 'STOR')⁩ وتسجيل الدخول ⁦(ftp.request.command == 'USER' || 'PASS'). HTTP:⁩ طلبات ⁦POST⁩ فوق ⁦600⁩ بايت مرتبة تنازليًا في ⁦Splunk⁩، وفلتر ⁦frame.len > 750⁩ في ⁦Wireshark. ICMP:⁩ حزم ⁦Echo Request⁩ أكبر من ⁦100⁩ بايت، ثم فك الحِمل في ⁦CyberChef.⁩" data-en="Each channel started with a Wireshark filter, then moved to the logs in Splunk. DNS: queries without responses (dns.flags.response == 0), then the long ones (frame.len > 70), with query counts per source IP and anything over 30 characters pulled out. FTP: upload commands (ftp contains 'STOR') and logins (ftp.request.command == 'USER' || 'PASS'). HTTP: POSTs over 600 bytes sorted descending in Splunk, and frame.len > 750 in Wireshark. ICMP: Echo Requests larger than 100 bytes, with the payload decoded in CyberChef.">في كل قناة بدأت من فلتر في ⁦Wireshark⁩ ثم ربطته بسجلات في ⁦Splunk. DNS:⁩ الاستعلامات بلا استجابة ⁦(dns.flags.response == 0)⁩ ثم الطويلة ⁦(frame.len > 70)⁩، مع عدّ الاستعلامات لكل عنوان مصدر وعزل ما يزيد على ⁦30⁩ حرفًا⁦. FTP:⁩ أوامر الرفع ⁦(ftp contains 'STOR')⁩ وتسجيل الدخول ⁦(ftp.request.command == 'USER' || 'PASS'). HTTP:⁩ طلبات ⁦POST⁩ فوق ⁦600⁩ بايت مرتبة تنازليًا في ⁦Splunk⁩، وفلتر ⁦frame.len > 750⁩ في ⁦Wireshark. ICMP:⁩ حزم ⁦Echo Request⁩ أكبر من ⁦100⁩ بايت، ثم فك الحِمل في ⁦CyberChef.⁩</dd></div>
+        <div><dt data-ar="ما وجدته" data-en="What I found">ما وجدته</dt><dd data-ar="استعلام من ⁦192.168.1.105⁩ إلى ⁦8.8.8.8⁩ باسم ⁦0g3uxie9b84dzfbg3b12.tunnelcorp.net⁩ عند ⁦2025-⁠⁠09-⁠⁠30T08:47.⁩ و⁦POST⁩ من ⁦192.168.1.103⁩ إلى ⁦api.cloudsync-⁠⁠services.com (185.203.119.12)⁩ على ⁦/v1/sync/upload⁩ بحجم ⁦654⁩ بايت⁦.⁩ وجلسة ⁦FTP⁩ من ⁦192.168.1.106⁩ إلى ⁦104.16.123.96⁩ ترفع ⁦report.txt⁩ بأمر ⁦STOR.⁩ وحزم ⁦ICMP⁩ بطول ⁦148⁩ بايت إلى ⁦10.0.0.254⁩ بلا رد، حِملها ⁦Base64.⁩" data-en="A query from 192.168.1.105 to 8.8.8.8 for 0g3uxie9b84dzfbg3b12.tunnelcorp.net at 2025-09-30T08:47. A POST from 192.168.1.103 to api.cloudsync-services.com (185.203.119.12) on /v1/sync/upload, 654 bytes. An FTP session from 192.168.1.106 to 104.16.123.96 uploading report.txt with STOR. And 148-byte ICMP packets to 10.0.0.254 with no reply, carrying Base64.">استعلام من ⁦192.168.1.105⁩ إلى ⁦8.8.8.8⁩ باسم ⁦0g3uxie9b84dzfbg3b12.tunnelcorp.net⁩ عند ⁦2025-⁠⁠09-⁠⁠30T08:47.⁩ و⁦POST⁩ من ⁦192.168.1.103⁩ إلى ⁦api.cloudsync-⁠⁠services.com (185.203.119.12)⁩ على ⁦/v1/sync/upload⁩ بحجم ⁦654⁩ بايت⁦.⁩ وجلسة ⁦FTP⁩ من ⁦192.168.1.106⁩ إلى ⁦104.16.123.96⁩ ترفع ⁦report.txt⁩ بأمر ⁦STOR.⁩ وحزم ⁦ICMP⁩ بطول ⁦148⁩ بايت إلى ⁦10.0.0.254⁩ بلا رد، حِملها ⁦Base64.⁩</dd></div>
+        <div><dt data-ar="ما يثبته" data-en="What it proves">ما يثبته</dt><dd data-ar="التفكير الكشفي⁦:⁩ ربط عدة مؤشرات ضعيفة معًا بدل الاعتماد على مؤشر واحد⁦.⁩" data-en="Detection thinking: correlating several weak indicators instead of relying on one.">التفكير الكشفي⁦:⁩ ربط عدة مؤشرات ضعيفة معًا بدل الاعتماد على مؤشر واحد⁦.⁩</dd></div>
+            </dl>
+                        <div class="repo-shots">
+              <figure>
+                <a href="evidence/exfil-dns.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/exfil-dns.jpg" alt="Splunk search for long DNS queries, surfacing the tunnelling domain." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="بحث ⁦Splunk⁩ عن استعلامات ⁦DNS⁩ الطويلة، وفيه النطاق النفقي." data-en="Splunk search for long DNS queries, surfacing the tunnelling domain.">بحث ⁦Splunk⁩ عن استعلامات ⁦DNS⁩ الطويلة، وفيه النطاق النفقي.</figcaption>
+              </figure>
+              <figure>
+                <a href="evidence/exfil-http.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/exfil-http.jpg" alt="The POST to an external domain with its byte count." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="طلب ⁦POST⁩ إلى نطاق خارجي مع عدد البايتات المرسلة." data-en="The POST to an external domain with its byte count.">طلب ⁦POST⁩ إلى نطاق خارجي مع عدد البايتات المرسلة.</figcaption>
+              </figure>
+            </div>
+<a class="repo-link" href="https://github.com/anshabib80-source/Data-Exfiltration-Detection" target="_blank" rel="noopener"><span data-ar="افتح المستودع" data-en="Open the repository">افتح المستودع</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+            <p class="repo-url"><code>https://github.com/anshabib80-source/Data-Exfiltration-Detection</code></p>
+          </div>
+        </details></li>
+        <li><details class="repo">
+          <summary>
+            <b class="repo-name">MITM-Attack-Analysis-</b>
+            <span class="repo-desc" data-ar="مختبر هجوم الوسيط: تسميم ARP وDNS وتحليل حركة TLS/SSL." data-en="Man-in-the-middle lab: ARP spoofing, DNS spoofing and TLS/SSL traffic analysis.">مختبر هجوم الوسيط: تسميم ARP وDNS وتحليل حركة TLS/SSL.</span>
+            <span class="repo-tech">Wireshark · ARP · DNS · TLS</span>
+            <span class="arrow up repo-arrow" aria-hidden="true">&#8599;</span>
+          </summary>
+          <div class="repo-body">
+            <dl class="repo-facts">
+        <div><dt data-ar="السيناريو" data-en="Scenario">السيناريو</dt><dd data-ar="مختبر على ⁦TryHackMe:⁩ اعتراض وتلاعب بحركة الشبكة على قطاع واحد، تسميم ⁦ARP⁩ و⁦DNS⁩ ثم تحليل ⁦TLS/SSL.⁩" data-en="A TryHackMe lab: intercepting and manipulating traffic on one segment, ARP and DNS spoofing followed by TLS/SSL analysis.">مختبر على ⁦TryHackMe:⁩ اعتراض وتلاعب بحركة الشبكة على قطاع واحد، تسميم ⁦ARP⁩ و⁦DNS⁩ ثم تحليل ⁦TLS/SSL.⁩</dd></div>
+        <div><dt data-ar="ما فعلته" data-en="What I did">ما فعلته</dt><dd data-ar="في ⁦Wireshark⁩ بدأت من عناوين ⁦Ethernet⁩ المصدر ⁦(eth.src)⁩ وحركة ⁦ARP⁩، ثم فلتر ⁦arp.dublicate-⁠⁠address-⁠⁠detected.⁩ في ⁦DNS⁩ عزلت الاستجابات ⁦(dns.flags.response == 1)⁩ لنطاق محدد، ثم الاستجابات التي لا تأتي من ⁦8.8.8.8.⁩ وفي ⁦TLS⁩ قارنت ما يظهر في الالتقاط قبل الاعتراض وبعده⁦.⁩" data-en="In Wireshark I started from Ethernet source addresses (eth.src) and ARP traffic, then the arp.dublicate-address-detected filter. On DNS I isolated responses (dns.flags.response == 1) for a specific name, then responses that did not come from 8.8.8.8. On TLS I compared what the capture shows before and after the interception.">في ⁦Wireshark⁩ بدأت من عناوين ⁦Ethernet⁩ المصدر ⁦(eth.src)⁩ وحركة ⁦ARP⁩، ثم فلتر ⁦arp.dublicate-⁠⁠address-⁠⁠detected.⁩ في ⁦DNS⁩ عزلت الاستجابات ⁦(dns.flags.response == 1)⁩ لنطاق محدد، ثم الاستجابات التي لا تأتي من ⁦8.8.8.8.⁩ وفي ⁦TLS⁩ قارنت ما يظهر في الالتقاط قبل الاعتراض وبعده⁦.⁩</dd></div>
+        <div><dt data-ar="ما وجدته" data-en="What I found">ما وجدته</dt><dd data-ar="⁦Wireshark⁩ نبّه إلى عنوان مكرر⁦: 192.168.10.1⁩ صار عند ⁦02:fe:fe:55:55:55⁩ بدل ⁦02:aa:bb:cc:00:01.⁩ واستجابات ⁦DNS⁩ لـ ⁦corp-⁠⁠login.acme-⁠⁠corp.local⁩ جاءت بـ ⁦192.168.10.55⁩ بينما أعاد ⁦8.8.8.8⁩ العنوانين ⁦142.250.72.14⁩ و⁦93.184.216.34.⁩ والحزمة المزوّرة من ⁦192.168.10.55⁩ إلى ⁦192.168.10.10⁩ حملت معرّف معاملة ⁦0xb74⁩، وعلّق ⁦Wireshark⁩ عليها بأنها غير مطلوبة⁦.⁩" data-en="Wireshark raised a duplicate address: 192.168.10.1 moved to 02:fe:fe:55:55:55 from 02:aa:bb:cc:00:01. DNS answers for corp-login.acme-corp.local returned 192.168.10.55 while 8.8.8.8 returned 142.250.72.14 and 93.184.216.34. The forged reply from 192.168.10.55 to 192.168.10.10 carried transaction ID 0xb74, and Wireshark flagged it as unsolicited.">⁦Wireshark⁩ نبّه إلى عنوان مكرر⁦: 192.168.10.1⁩ صار عند ⁦02:fe:fe:55:55:55⁩ بدل ⁦02:aa:bb:cc:00:01.⁩ واستجابات ⁦DNS⁩ لـ ⁦corp-⁠⁠login.acme-⁠⁠corp.local⁩ جاءت بـ ⁦192.168.10.55⁩ بينما أعاد ⁦8.8.8.8⁩ العنوانين ⁦142.250.72.14⁩ و⁦93.184.216.34.⁩ والحزمة المزوّرة من ⁦192.168.10.55⁩ إلى ⁦192.168.10.10⁩ حملت معرّف معاملة ⁦0xb74⁩، وعلّق ⁦Wireshark⁩ عليها بأنها غير مطلوبة⁦.⁩</dd></div>
+        <div><dt data-ar="ما يثبته" data-en="What it proves">ما يثبته</dt><dd data-ar="معرفة بما يبدو عليه الاعتراض على الشبكة، وكيف يقرأ المحلل الأدلة على مستوى الحزمة⁦.⁩" data-en="What interception looks like on the wire, and how an analyst reads the evidence at packet level.">معرفة بما يبدو عليه الاعتراض على الشبكة، وكيف يقرأ المحلل الأدلة على مستوى الحزمة⁦.⁩</dd></div>
+            </dl>
+                        <div class="repo-shots">
+              <figure>
+                <a href="evidence/mitm-arp.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/mitm-arp.jpg" alt="Wireshark's duplicate-address warning: one IP answering from two different MAC addresses." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="تحذير ⁦Wireshark⁩ من عنوان ⁦IP⁩ مكرر: عنوان واحد يردّ من عنواني ⁦MAC⁩ مختلفين." data-en="Wireshark's duplicate-address warning: one IP answering from two different MAC addresses.">تحذير ⁦Wireshark⁩ من عنوان ⁦IP⁩ مكرر: عنوان واحد يردّ من عنواني ⁦MAC⁩ مختلفين.</figcaption>
+              </figure>
+              <figure>
+                <a href="evidence/mitm-dns.jpg" target="_blank" rel="noopener">
+                  <img src="evidence/mitm-dns.jpg" alt="An unsolicited DNS reply from 192.168.10.55 redirecting the login hostname to an internal address." loading="lazy" decoding="async" width="1280" height="800">
+                </a>
+                <figcaption data-ar="رد ⁦DNS⁩ غير مطلوب من ⁦192.168.10.55⁩ يحوّل اسم الدخول إلى عنوان داخلي." data-en="An unsolicited DNS reply from 192.168.10.55 redirecting the login hostname to an internal address.">رد ⁦DNS⁩ غير مطلوب من ⁦192.168.10.55⁩ يحوّل اسم الدخول إلى عنوان داخلي.</figcaption>
+              </figure>
+            </div>
+<a class="repo-link" href="https://github.com/anshabib80-source/MITM-Attack-Analysis-" target="_blank" rel="noopener"><span data-ar="افتح المستودع" data-en="Open the repository">افتح المستودع</span><span class="arrow up" aria-hidden="true">&#8599;</span></a>
+            <p class="repo-url"><code>https://github.com/anshabib80-source/MITM-Attack-Analysis-</code></p>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-head reveal">
+      <p class="kicker"><span>06</span><span data-ar="نبذة" data-en="About">نبذة</span></p>
+      <h2 data-ar="الأدلة أولًا" data-en="Evidence first">الأدلة أولًا</h2>
+    </div>
+    <div class="about-body reveal">
+      <p data-ar="أنا طالب أمن سيبراني في كلية الهندسة الإلكترونية بجامعة المنوفية، وأعيش في مدينة الشهادة بمحافظة المنوفية. عملي حتى الآن في الفريق الأزرق: أخذ الحادثة من البيانات الخام (أحداث Sysmon، وسجلات الأحداث، والتقاط الحزم، وسجلات خوادم الويب) إلى خط زمني مكتوب يقول ماذا حدث وبأي ترتيب." data-en="I am a cybersecurity student at the Faculty of Electronic Engineering, Menoufia University, based in El Shahada, Al Minufiyah. My work so far is blue team: taking an incident from raw telemetry (Sysmon events, parsed event logs, packet captures, web server logs) to a written timeline that says what happened and in what order.">أنا طالب أمن سيبراني في كلية الهندسة الإلكترونية بجامعة المنوفية، وأعيش في مدينة الشهادة بمحافظة المنوفية. عملي حتى الآن في الفريق الأزرق: أخذ الحادثة من البيانات الخام (أحداث Sysmon، وسجلات الأحداث، والتقاط الحزم، وسجلات خوادم الويب) إلى خط زمني مكتوب يقول ماذا حدث وبأي ترتيب.</p>
+      <p data-ar="كل تحقيق أنشره يُظهر الآثار التي نظرت إليها وكيف ارتبطت. حادثة Tempest أطول الأربعة: سبع مراحل من مستند خبيث إلى جهاز مسيطر عليه بالكامل. وعمل الشبكة يمشي بجانبها: أربع قنوات تسريب، وشِل ويب ظهر في السجلات والتدفقات، ومختبر MITM مفكوك على مستوى الحزمة." data-en="Every investigation I publish shows the artefacts I looked at and how they connected. The Tempest case is the longest of the four: seven stages from a malicious document to a fully owned host. The network work runs alongside it: four exfiltration channels, a web shell found in logs and streams, and a MITM lab taken apart at the packet level.">كل تحقيق أنشره يُظهر الآثار التي نظرت إليها وكيف ارتبطت. حادثة Tempest أطول الأربعة: سبع مراحل من مستند خبيث إلى جهاز مسيطر عليه بالكامل. وعمل الشبكة يمشي بجانبها: أربع قنوات تسريب، وشِل ويب ظهر في السجلات والتدفقات، ومختبر MITM مفكوك على مستوى الحزمة.</p>
+      <p data-ar="من جهة البنية التحتية مررت ببرنامج Fortinet Academy لإدارة FortiOS 7.6، ونجحت في اختبار NSE 4 في أكتوبر 2026." data-en="On the infrastructure side I have been through the Fortinet Academy programme for FortiOS 7.6 administration and passed the NSE 4 exam in October 2026.">من جهة البنية التحتية مررت ببرنامج Fortinet Academy لإدارة FortiOS 7.6، ونجحت في اختبار NSE 4 في أكتوبر 2026.</p>
+      <dl class="facts">
+        <div><dt data-ar="مقر الإقامة" data-en="Based in">مقر الإقامة</dt><dd data-ar="مدينة الشهادة، المنوفية، مصر" data-en="El Shahada, Al Minufiyah, Egypt">الشهادة، المنوفية، مصر</dd></div>
+        <div><dt data-ar="الدراسة" data-en="Studying">الدراسة</dt><dd data-ar="أمن سيبراني، كلية الهندسة الإلكترونية، جامعة المنوفية" data-en="Cybersecurity, Faculty of Electronic Engineering, Menoufia University">أمن سيبراني، كلية الهندسة الإلكترونية، جامعة المنوفية</dd></div>
+        <div><dt data-ar="التركيز" data-en="Focus">التركيز</dt><dd data-ar="الاستجابة للحوادث، تحليل الشبكات الجنائي، الكشف" data-en="Incident response, network forensics, detection">الاستجابة للحوادث، تحليل الشبكات الجنائي، الكشف</dd></div>
+        <div><dt data-ar="الشهادات" data-en="Certifications">الشهادات</dt><dd data-ar="Google Cybersecurity (مايو 2026) · Fortinet NSE 4 (أكتوبر 2026)" data-en="Google Cybersecurity (May 2026) · Fortinet NSE 4 (Oct 2026)">Google Cybersecurity (مايو 2026) · Fortinet NSE 4 (أكتوبر 2026)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <p class="kicker reveal"><span>07</span><span data-ar="تواصل" data-en="Contact">تواصل</span></p>
+    <h2 class="reveal" data-ar="تريد أن نتحدث عن أحد هذه؟" data-en="Want to talk about one of these?">تريد أن نتحدث عن أحد هذه؟</h2>
+    <p class="contact-p reveal" data-ar="إن قرأت تحقيقًا وأردت السؤال عنه، أو كنت توظّف لمهام مركز عمليات أمنية، فالبريد أسرع طريقة. GitHub وLinkedIn يعملان أيضًا." data-en="If you have read an investigation and want to ask about it, or you are hiring for SOC work, email is the fastest way. GitHub and LinkedIn work too.">إن قرأت تحقيقًا وأردت السؤال عنه، أو كنت توظّف لمهام مركز عمليات أمنية، فالبريد أسرع طريقة. GitHub وLinkedIn يعملان أيضًا.</p>
+    <a class="contact-mail reveal" href="mailto:anasmohamedabdelazizhabib@gmail.com">anasmohamedabdelazizhabib@gmail.com</a>
+    <div class="contact-act reveal">
+      <a class="btn btn-lime" href="https://github.com/anshabib80-source" target="_blank" rel="noopener">GitHub<span class="arrow up" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/anashabib12" target="_blank" rel="noopener">LinkedIn<span class="arrow up" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://tryhackme.com/p/anshabib80" target="_blank" rel="noopener">TryHackMe<span class="arrow up" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-name" data-ar="أنس محمد عبد العزيز حبيب" data-en="Anas Mohamed Abdelaziz Habib">أنس محمد عبد العزيز حبيب</p>
+      <p class="foot-name-l" data-ar="Anas Mohamed Abdelaziz Habib" data-en="أنس محمد عبد العزيز حبيب">Anas Mohamed Abdelaziz Habib</p>
+      <p class="foot-loc" data-ar="مدينة الشهادة، المنوفية، مصر" data-en="El Shahada, Al Minufiyah, Egypt">الشهادة، المنوفية، مصر</p>
+    </div>
+    <a class="foot-top" href="#top"><span data-ar="إلى الأعلى" data-en="Back to top">إلى الأعلى</span><span class="arrow up" aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<dialog class="dlg" id="dlg">
+  <form method="dialog"><button class="dlg-x" aria-label="Close">×</button></form>
+  <p class="kicker"><span data-ar="شهادة" data-en="Credential">شهادة</span></p>
+  <h3 id="dlgTitle"></h3>
+  <p class="dlg-meta" id="dlgMeta"></p>
+  <p class="dlg-desc" id="dlgDesc"></p>
+  <a class="btn btn-lime btn-sm" id="dlgLink" href="#" target="_blank" rel="noopener"><span data-ar="تحقق على Credly" data-en="Verify on Credly">تحقق على Credly</span><span class="arrow up" aria-hidden="true">↗</span></a>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
