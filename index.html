@@ -116,7 +116,7 @@
     <div class="sec-head reveal">
       <p class="kicker"><span>01</span><span data-ar="الشهادات" data-en="Credentials">الشهادات</span></p>
       <h2 data-ar="الشهادات والتدريب" data-en="Certifications and training">الشهادات والتدريب</h2>
-      <p class="sub" data-ar="شهادة Google للأمن السيبراني، وشهادة Fortinet NSE 4، وشهادة دورة EC-Council، وثلاثة مسارات TryHackMe مكتملة، ولكل بطاقة رابط التحقق الذي صدرت به." data-en="Google Cybersecurity, Fortinet NSE 4, the EC-Council course certificate, and three completed TryHackMe paths. Every card carries the verification link it was issued with.">شهادة Google للأمن السيبراني، وشهادة Fortinet NSE 4، وشهادة دورة EC-Council، وثلاثة مسارات TryHackMe مكتملة، ولكل بطاقة رابط التحقق الذي صدرت به.</p>
+      <p class="sub" data-ar="شهادة Google للأمن السيبراني، وشهادة Fortinet NSE 4، وشهادة دورة EC-Council، وثلاثة مسارات TryHackMe مكتملة. ولكل بطاقة ما يثبتها: رابط تحقق عام، أو صورة الشهادة نفسها." data-en="Google Cybersecurity, Fortinet NSE 4, the EC-Council course certificate, and three completed TryHackMe paths. Each card carries what backs it: a public verification link, or the certificate itself.">شهادة Google للأمن السيبراني، وشهادة Fortinet NSE 4، وشهادة دورة EC-Council، وثلاثة مسارات TryHackMe مكتملة. ولكل بطاقة ما يثبتها: رابط تحقق عام، أو صورة الشهادة نفسها.</p>
     </div>
 
     <div class="filters reveal" role="group" aria-label="Filter credentials">
@@ -138,6 +138,9 @@
         </div>
         <p class="cert-desc" data-ar="شهادة مهنية من Google عبر Coursera، تسع دورات: أساسيات الأمن السيبراني، وإدارة المخاطر، والشبكات وأمن الشبكات، وأدوات Linux وSQL، والأصول والتهديدات والثغرات، والكشف والاستجابة، وأتمتة المهام بـ Python، والاستعداد لوظيفة في المجال. مكتملة في 24 مايو 2026." data-en="A nine-course professional certificate from Google on Coursera: cybersecurity foundations, managing security risks, networks and network security, Linux and SQL, assets and vulnerabilities, detection and response, automating tasks with Python, and preparing for the job. Completed 24 May 2026.">شهادة مهنية من Google عبر Coursera، تسع دورات: أساسيات الأمن السيبراني، وإدارة المخاطر، والشبكات وأمن الشبكات، وأدوات Linux وSQL، والأصول والتهديدات والثغرات، والكشف والاستجابة، وأتمتة المهام بـ Python، والاستعداد لوظيفة في المجال. مكتملة في 24 مايو 2026.</p>
         <ul class="chips"><li>Python</li><li>Linux</li><li>SQL</li><li>SIEM</li><li>IDS</li></ul>
+        <div class="cert-act">
+          <button class="btn btn-ghost btn-xs" type="button" data-preview="google" data-ar="عرض الشهادة" data-en="View certificate">عرض الشهادة</button>
+        </div>
       </article>
 
       <article class="cert reveal" data-cat="fortinet">
@@ -643,8 +646,9 @@
   <p class="kicker"><span data-ar="شهادة" data-en="Credential">شهادة</span></p>
   <h3 id="dlgTitle"></h3>
   <p class="dlg-meta" id="dlgMeta"></p>
+  <a class="dlg-imgwrap" id="dlgImgLink" href="#" target="_blank" rel="noopener" hidden><img class="dlg-img" id="dlgImg" alt="" decoding="async"></a>
   <p class="dlg-desc" id="dlgDesc"></p>
-  <a class="btn btn-lime btn-sm" id="dlgLink" href="#" target="_blank" rel="noopener"><span data-ar="تحقق على Credly" data-en="Verify on Credly">تحقق على Credly</span><span class="arrow up" aria-hidden="true">↗</span></a>
+  <a class="btn btn-lime btn-sm" id="dlgLink" href="#" target="_blank" rel="noopener"><span id="dlgLinkLabel" data-ar="تحقق على Credly" data-en="Verify on Credly">تحقق على Credly</span><span class="arrow up" aria-hidden="true">↗</span></a>
 </dialog>
 
 <script src="script.js"></script>

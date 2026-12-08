@@ -159,6 +159,21 @@
   /* ---------- credential preview ---------- */
 
   var DATA = {
+    google: {
+      title: 'Google Cybersecurity',
+      meta: { ar: 'Google · Coursera · مايو 2026', en: 'Google · Coursera · May 2026' },
+      desc: {
+        ar: 'الشهادة المهنية من Google عبر Coursera: تسع دورات، مكتملة في 24 مايو 2026. الصورة هي الشهادة كما صدرت، وفيها الاسم وتاريخ الإتمام وقائمة الدورات التسع.',
+        en: 'The Google professional certificate on Coursera: nine courses, completed 24 May 2026. The image is the certificate as issued, showing the name, the completion date and the nine courses.'
+      },
+      img: 'evidence/google-cybersecurity-certificate.jpg',
+      imgAlt: {
+        ar: 'شهادة Google للأمن السيبراني الصادرة في 24 مايو 2026، وعليها الدورات التسع.',
+        en: 'The Google Cybersecurity professional certificate issued on 24 May 2026, listing the nine courses.'
+      },
+      link: 'evidence/google-cybersecurity-certificate.jpg',
+      linkLabel: { ar: 'افتح بالحجم الكامل', en: 'Open full size' }
+    },
     nse4: {
       title: 'Fortinet NSE 4 Certified in FortiOS',
       meta: { ar: 'Fortinet · صدر في أكتوبر 2026', en: 'Fortinet · issued October 2026' },
@@ -181,6 +196,10 @@
 
   var dlg = document.getElementById('dlg');
   if (dlg && typeof dlg.showModal === 'function') {
+    var dlgImg = document.getElementById('dlgImg');
+    var dlgImgLink = document.getElementById('dlgImgLink');
+    var dlgLink = document.getElementById('dlgLink');
+    var dlgLinkLabel = document.getElementById('dlgLinkLabel');
     document.querySelectorAll('[data-preview]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var d = DATA[btn.getAttribute('data-preview')];
@@ -188,7 +207,29 @@
         document.getElementById('dlgTitle').textContent = d.title;
         document.getElementById('dlgMeta').textContent = d.meta[lang] || d.meta.en;
         document.getElementById('dlgDesc').textContent = d.desc[lang] || d.desc.en;
-        document.getElementById('dlgLink').href = d.link;
+        if (d.img) {
+          dlgImg.src = d.img;
+          dlgImg.alt = (d.imgAlt && (d.imgAlt[lang] || d.imgAlt.en)) || '';
+          dlgImgLink.href = d.img;
+          dlgImgLink.hidden = false;
+          dlg.classList.add('has-img');
+        } else {
+          dlgImgLink.hidden = true;
+          dlgImgLink.removeAttribute('href');
+          dlgImg.removeAttribute('src');
+          dlgImg.alt = '';
+          dlg.classList.remove('has-img');
+        }
+        if (d.link) {
+          dlgLink.href = d.link;
+          dlgLink.hidden = false;
+          var ll = d.linkLabel || { ar: 'تحقق على Credly', en: 'Verify on Credly' };
+          dlgLinkLabel.setAttribute('data-ar', ll.ar);
+          dlgLinkLabel.setAttribute('data-en', ll.en);
+          dlgLinkLabel.textContent = ll[lang] || ll.en;
+        } else {
+          dlgLink.hidden = true;
+        }
         dlg.showModal();
       });
     });

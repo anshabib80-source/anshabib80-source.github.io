@@ -927,6 +927,20 @@ html[lang="ar"] h2 { letter-spacing: 0; line-height: 1.32; }
   cursor: pointer;
 }
 .dlg form { margin: 0; }
+.dlg.has-img { max-width: min(920px, calc(100vw - 32px)); }
+.dlg-imgwrap { display: block; margin-block: 14px 4px; }
+.dlg-imgwrap[hidden] { display: none; }
+.dlg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: #fff;
+}
+.dlg-img[hidden] { display: none; }
 
 /* ---------- reveal ---------- */
 
